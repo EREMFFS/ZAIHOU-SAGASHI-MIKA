@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="version" content="v642 (2026-11-28)">
+<meta name="version" content="v644 (2026-11-28)">
 <title>FFS外伝　財宝探士MI・KA</title>
-<!-- FFS外伝　財宝探士MI・KA  v642 (2026-11-28) -->
+<!-- FFS外伝　財宝探士MI・KA  v644 (2026-11-28) -->
 <style>html,body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}#warp{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;700&family=Yuji+Boku&display=swap">
 <style>
@@ -490,9 +490,12 @@ html:not(.booted) #mstage::after{content:'';position:absolute;inset:0;z-index:39
 var D=["000","001","002","003","004","005","006","007","008","009","010","011","012","013","014","015","016","017","018","019","020","021","022","023","024","025","026","027","028","029","030","031","032","033","034","035","036","037","038","039","040","041","042","043","044","045"],BASE=1540483477;
 function xs(seed,u){var x=seed>>>0;for(var i=0;i<u.length;i++){x=(x^(x<<13))>>>0;x=(x^(x>>>17))>>>0;x=(x^(x<<5))>>>0;u[i]^=(x>>>((i&3)*8))&255;}return u;}
 function dec(b64,i){var bin=atob(b64),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);var seed=(BASE^((Math.imul(i,2654435761))>>>0))>>>0;xs(seed,u);return new TextDecoder().decode(u);}
-Promise.all(D.map(function(n){return fetch('js/d/'+n).then(function(r){return r.text();});})).then(function(txts){
- for(var i=0;i<txts.length;i++){var s=document.createElement('script');s.textContent=dec(txts[i],i);document.head.appendChild(s);}
-}).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="color:#fff;font:16px sans-serif;padding:20px">読み込みに しっぱいしました。ページを 再読み込みしてください。</p>');});
+var shown=0;function fail(d){if(shown++)return;document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;left:0;top:0;z-index:99999;color:#fff;background:#000;font:16px sans-serif;padding:20px">読み込みに しっぱいしました。ページを 再読み込みしてください。<br><small style="color:#aaa">'+String(d).replace(/[<>&]/g,'')+'</small></p>');}
+var cur=-1;window.addEventListener('error',function(e){if(!window.GAME)fail('['+cur+'] '+(e.message||e));});
+Promise.all(D.map(function(n){return fetch('js/d/'+n+'?v=644',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(n+' HTTP '+r.status);return r.text();});})).then(function(txts){
+ for(var i=0;i<txts.length;i++){cur=i;var s=document.createElement('script');s.textContent=dec(txts[i],i);document.head.appendChild(s);}
+ setTimeout(function(){if(!window.GAME)fail('GAME none');},15000);
+}).catch(function(e){fail(e&&e.message||e);});
 })();
 </script>
 </body>
